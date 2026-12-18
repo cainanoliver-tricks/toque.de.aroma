@@ -2,176 +2,288 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Toque de Aroma</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34463a">
+  <title>Toque de Aroma | Café, afeto e pausa</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --creme: #faf6ef;
-      --verde: #455747;
-      --terracota: #a7664d;
-      --texto: #302d28;
+      --cream: #f7f1e7;
+      --green: #34463a;
+      --green-light: #526451;
+      --rust: #ad684c;
+      --ink: #34342e;
+      --paper: #fffdf8;
     }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--creme);
-      color: var(--texto);
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 5% 30%, #e8dcc5 0, transparent 26rem),
+        radial-gradient(ellipse at 95% 70%, #e9ddc9 0, transparent 25rem),
+        var(--cream);
+      font-family: "Trebuchet MS", Arial, sans-serif;
     }
 
+    a { color: inherit; }
+    .wrap { width: min(1120px, 88%); margin: auto; }
     header {
       align-items: center;
       display: flex;
       justify-content: space-between;
-      padding: 22px 8%;
+      min-height: 78px;
     }
-
-    .logo {
-      color: var(--verde);
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-
-    nav a {
-      color: var(--texto);
-      margin-left: 22px;
+    .brand {
+      color: var(--green);
+      font: 700 1.45rem Georgia, serif;
       text-decoration: none;
     }
+    nav { display: flex; gap: 25px; }
+    nav a { font-size: .92rem; text-decoration: none; }
+    nav a:hover { color: var(--rust); }
 
     .hero {
       align-items: center;
       background:
-        linear-gradient(90deg, rgba(28, 35, 28, .62), rgba(28, 35, 28, .08)),
-        url("foto-capa.jpg") center/cover;
+        linear-gradient(90deg, #1d2b22df 0%, #1d2b2299 52%, #1d2b2220 100%),
+        url("fotos-instagram.png") left center / 300% auto;
+      border-radius: 26px;
       color: white;
       display: flex;
-      min-height: 480px;
-      padding: 70px 10%;
-    }
-
-    .hero-text { max-width: 540px; }
-    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; }
-    .hero p { font-size: 1.15rem; margin: 18px 0 28px; }
-
-    .botao {
-      background: var(--terracota);
-      border-radius: 30px;
-      color: white;
-      display: inline-block;
-      padding: 12px 24px;
-      text-decoration: none;
-    }
-
-    section { padding: 70px 8%; }
-    .sobre { margin: auto; max-width: 760px; text-align: center; }
-    h2 { color: var(--verde); font-size: 2rem; margin-bottom: 14px; }
-
-    .produtos {
-      display: grid;
-      gap: 24px;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      margin-top: 30px;
-    }
-
-    .produto {
-      background: white;
-      border-radius: 14px;
+      min-height: 475px;
       overflow: hidden;
-      text-align: center;
+      padding: 58px 8%;
     }
-
-    .produto img {
-      display: block;
-      height: 260px;
-      object-fit: cover;
-      width: 100%;
+    .hero-copy { max-width: 555px; }
+    .eyebrow {
+      color: #eed1ad;
+      font-size: .76rem;
+      letter-spacing: .17em;
+      text-transform: uppercase;
     }
-
-    .produto h3 { color: var(--verde); margin: 16px 10px 4px; }
-    .produto p { padding: 0 16px 20px; }
-
-    .contato { background: #eee8dc; text-align: center; }
-    .contato p { margin: 8px 0 22px; }
-
-    footer {
-      background: var(--verde);
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 4.65rem);
+      line-height: 1.04;
+      margin: 16px 0;
+    }
+    .hero p { font-size: 1.08rem; line-height: 1.7; max-width: 430px; }
+    .button {
+      background: var(--rust);
+      border: 0;
+      border-radius: 28px;
       color: white;
-      padding: 20px;
-      text-align: center;
+      cursor: pointer;
+      display: inline-block;
+      font: inherit;
+      margin-top: 12px;
+      padding: 13px 21px;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { background: #92533d; transform: translateY(-2px); }
+
+    section { padding: 74px 0; }
+    .center { text-align: center; }
+    h2 { color: var(--green); font-size: clamp(2rem, 4vw, 2.7rem); margin: 0 0 13px; }
+    .intro p {
+      line-height: 1.8;
+      margin: 0 auto;
+      max-width: 680px;
     }
 
-    @media (max-width: 600px) {
-      header { align-items: flex-start; flex-direction: column; gap: 10px; }
-      nav a { margin: 0 14px 0 0; }
-      .hero { min-height: 400px; }
+    .moment {
+      background: #fffdf8d9;
+      border: 1px solid #e8dece;
+      border-radius: 24px;
+      padding: 38px 22px;
+    }
+    .moment > p { margin: 0 0 22px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 11px; justify-content: center; }
+    .choices button {
+      background: #eee6d9;
+      border: 1px solid transparent;
+      border-radius: 24px;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      padding: 11px 17px;
+      transition: .2s;
+    }
+    .choices button:hover, .choices button:focus-visible {
+      background: var(--green);
+      color: white;
+      outline: none;
+    }
+    #suggestion { color: var(--rust); font-weight: 700; margin: 22px 0 0; min-height: 24px; }
+
+    .menu-heading { margin-bottom: 28px; }
+    .cards {
+      display: grid;
+      gap: 21px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .card {
+      background: var(--paper);
+      border-radius: 18px;
+      box-shadow: 0 9px 26px #493b2812;
+      overflow: hidden;
+      transition: transform .22s, box-shadow .22s;
+    }
+    .card:hover { box-shadow: 0 15px 32px #493b2820; transform: translateY(-5px); }
+    .photo {
+      aspect-ratio: 1 / 1.08;
+      background-image: url("fotos-instagram.png");
+      background-repeat: no-repeat;
+      background-size: 300% auto;
+    }
+    .photo-coffee { background-position: 0% center; }
+    .photo-cake { background-position: 50% center; }
+    .photo-cozy { background-position: 100% center; }
+    .card-copy { padding: 18px 19px 22px; }
+    .card h3 { color: var(--green); font-size: 1.35rem; margin: 0 0 8px; }
+    .card p { color: #67665e; line-height: 1.6; margin: 0 0 14px; }
+    .text-link {
+      background: none;
+      border: 0;
+      color: var(--rust);
+      cursor: pointer;
+      font: 700 .95rem "Trebuchet MS", Arial, sans-serif;
+      padding: 0;
+    }
+    .text-link:hover { text-decoration: underline; }
+
+    .visit {
+      background: #e9e1d2;
+      border-radius: 24px;
+      padding: 45px 22px;
+    }
+    .visit p { line-height: 1.7; margin: 0 auto 12px; max-width: 580px; }
+    footer {
+      background: var(--green);
+      color: var(--cream);
+      padding: 24px 6%;
+      text-align: center;
+    }
+    footer p { margin: 5px; }
+
+    @media (max-width: 720px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+      .hero { min-height: 430px; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: 90%; }
+      header { align-items: flex-start; flex-direction: column; gap: 13px; padding: 18px 0; }
+      nav { flex-wrap: wrap; gap: 17px; }
+      .hero { border-radius: 0; margin: 0 -5.5%; padding: 44px 7%; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .photo { aspect-ratio: 1.12 / 1; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">Toque de Aroma</div>
-    <nav>
-      <a href="#sobre">Sobre</a>
-      <a href="#produtos">Produtos</a>
-      <a href="#contato">Contato</a>
+  <header class="wrap">
+    <a class="brand" href="#">Toque de Aroma</a>
+    <nav aria-label="Navegação principal">
+      <a href="#sobre">Nosso cantinho</a>
+      <a href="#momentos">Escolha seu momento</a>
+      <a href="#visite">Encontre a gente</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-text">
-        <h1>Um aroma especial para cada momento</h1>
-        <p>Perfumes e cuidados feitos para deixar sua rotina mais leve e cheia de aconchego.</p>
-        <a class="botao" href="#produtos">Conheça os produtos</a>
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Cafeteria • conversa • aconchego</span>
+        <h1>Uma pausa gostosa no seu dia</h1>
+        <p>Café quentinho, um docinho e aquele cantinho que dá vontade de ficar mais um pouco.</p>
+        <a class="button" href="#momentos">Escolha seu momento</a>
+      </div>
+    </div>
+
+    <section class="intro center wrap" id="sobre">
+      <h2>Entre, fique à vontade</h2>
+      <p>O Toque de Aroma é para desacelerar: ler um bom livro, encontrar alguém querido ou simplesmente aproveitar seu café sem pressa.</p>
+    </section>
+
+    <section class="wrap" id="momentos">
+      <div class="moment center">
+        <h2>O que combina com seu momento?</h2>
+        <p>Escolha uma opção e a gente sugere um jeitinho de aproveitar ☕</p>
+        <div class="choices">
+          <button type="button" onclick="suggest('cafe')">☕ Café e silêncio</button>
+          <button type="button" onclick="suggest('doce')">🍰 Café com um docinho</button>
+          <button type="button" onclick="suggest('livro')">📚 Um livro e tempo para mim</button>
+        </div>
+        <p id="suggestion" aria-live="polite">Seu próximo momento especial começa aqui ✨</p>
       </div>
     </section>
 
-    <section id="sobre" class="sobre">
-      <h2>Feito com carinho</h2>
-      <p>
-        No Toque de Aroma, cada detalhe é pensado para transformar pequenos momentos
-        em experiências especiais. Encontre seu novo aroma favorito!
-      </p>
-    </section>
-
-    <section id="produtos">
-      <h2>Nossos queridinhos</h2>
-      <div class="produtos">
-        <article class="produto">
-          <img src="produto-1.jpg" alt="Produto Toque de Aroma">
-          <h3>Aroma para o seu dia</h3>
-          <p>Uma fragrância acolhedora para acompanhar sua rotina.</p>
+    <section class="wrap center" id="sabores">
+      <div class="menu-heading">
+        <h2>Um gostinho do nosso cantinho</h2>
+        <p>Venha descobrir seus favoritos por aqui.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="photo photo-coffee" role="img" aria-label="Xícara de café sendo servida"></div>
+          <div class="card-copy">
+            <h3>Café sem pressa</h3>
+            <p>Uma pausa quentinha para acompanhar uma boa conversa ou um momento só seu.</p>
+            <button class="text-link" onclick="contact()">Pergunte pelo Instagram →</button>
+          </div>
         </article>
-        <article class="produto">
-          <img src="produto-2.jpg" alt="Produto Toque de Aroma">
-          <h3>Um presente especial</h3>
-          <p>Um carinho perfumado para você ou para alguém querido.</p>
+        <article class="card">
+          <div class="photo photo-cake" role="img" aria-label="Fatia de bolo servido em um prato"></div>
+          <div class="card-copy">
+            <h3>Um docinho, por favor</h3>
+            <p>Porque café com bolo deixa qualquer tarde um pouquinho melhor.</p>
+            <button class="text-link" onclick="contact()">Veja as opções →</button>
+          </div>
         </article>
-        <article class="produto">
-          <img src="produto-3.jpg" alt="Produto Toque de Aroma">
-          <h3>Seu novo favorito</h3>
-          <p>Descubra aromas que combinam com você.</p>
+        <article class="card">
+          <div class="photo photo-cozy" role="img" aria-label="Cantinho aconchegante da cafeteria"></div>
+          <div class="card-copy">
+            <h3>Seu cantinho favorito</h3>
+            <p>Traga um livro, escolha seu lugar e aproveite o clima acolhedor.</p>
+            <button class="text-link" onclick="contact()">Venha conhecer →</button>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="contato" class="contato">
-      <h2>Peça o seu</h2>
-      <p>Fale com a gente pelo Instagram ou WhatsApp.</p>
-      <!-- Troque os links abaixo pelos seus contatos -->
-      <a class="botao" href="https://instagram.com/SEU_USUARIO" target="_blank">
-        Ver Instagram
-      </a>
-      <a class="botao" href="https://wa.me/55SEUNUMERO" target="_blank">
-        Chamar no WhatsApp
-      </a>
+    <section class="wrap center" id="visite">
+      <div class="visit">
+        <h2>Seu café está esperando</h2>
+        <p>Acompanhe as novidades, os doces do dia e os momentos da cafeteria no Instagram.</p>
+        <a class="button" href="https://instagram.com/cafeteria.toque.de.aroma" target="_blank" rel="noopener">
+          @cafeteria.toque.de.aroma
+        </a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Toque de Aroma</p>
+    <p>Toque de Aroma ☕</p>
+    <p>Um cantinho para respirar, saborear e ficar.</p>
   </footer>
+
+  <script>
+    function suggest(choice) {
+      const suggestions = {
+        cafe: "Uma xícara quentinha e uns minutinhos de silêncio. Perfeito ☕",
+        doce: "Café passado e um pedaço de bolo: combinação sem erro 🍰",
+        livro: "Escolha seu cantinho, abra o livro e deixe o tempo passar 📚"
+      };
+      document.getElementById("suggestion").textContent = suggestions[choice];
+    }
+
+    function contact() {
+      window.open("https://instagram.com/cafeteria.toque.de.aroma", "_blank", "noopener");
+    }
+  </script>
 </body>
 </html>
