@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toque de Aroma</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --creme: #faf6ef;
+      --verde: #455747;
+      --terracota: #a7664d;
+      --texto: #302d28;
+    }
+
+    body {
+      background: var(--creme);
+      color: var(--texto);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    header {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      padding: 22px 8%;
+    }
+
+    .logo {
+      color: var(--verde);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: var(--texto);
+      margin-left: 22px;
+      text-decoration: none;
+    }
+
+    .hero {
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(28, 35, 28, .62), rgba(28, 35, 28, .08)),
+        url("foto-capa.jpg") center/cover;
+      color: white;
+      display: flex;
+      min-height: 480px;
+      padding: 70px 10%;
+    }
+
+    .hero-text { max-width: 540px; }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; }
+    .hero p { font-size: 1.15rem; margin: 18px 0 28px; }
+
+    .botao {
+      background: var(--terracota);
+      border-radius: 30px;
+      color: white;
+      display: inline-block;
+      padding: 12px 24px;
+      text-decoration: none;
+    }
+
+    section { padding: 70px 8%; }
+    .sobre { margin: auto; max-width: 760px; text-align: center; }
+    h2 { color: var(--verde); font-size: 2rem; margin-bottom: 14px; }
+
+    .produtos {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 30px;
+    }
+
+    .produto {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .produto img {
+      display: block;
+      height: 260px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .produto h3 { color: var(--verde); margin: 16px 10px 4px; }
+    .produto p { padding: 0 16px 20px; }
+
+    .contato { background: #eee8dc; text-align: center; }
+    .contato p { margin: 8px 0 22px; }
+
+    footer {
+      background: var(--verde);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header { align-items: flex-start; flex-direction: column; gap: 10px; }
+      nav a { margin: 0 14px 0 0; }
+      .hero { min-height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Toque de Aroma</div>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Um aroma especial para cada momento</h1>
+        <p>Perfumes e cuidados feitos para deixar sua rotina mais leve e cheia de aconchego.</p>
+        <a class="botao" href="#produtos">Conheça os produtos</a>
+      </div>
+    </section>
+
+    <section id="sobre" class="sobre">
+      <h2>Feito com carinho</h2>
+      <p>
+        No Toque de Aroma, cada detalhe é pensado para transformar pequenos momentos
+        em experiências especiais. Encontre seu novo aroma favorito!
+      </p>
+    </section>
+
+    <section id="produtos">
+      <h2>Nossos queridinhos</h2>
+      <div class="produtos">
+        <article class="produto">
+          <img src="produto-1.jpg" alt="Produto Toque de Aroma">
+          <h3>Aroma para o seu dia</h3>
+          <p>Uma fragrância acolhedora para acompanhar sua rotina.</p>
+        </article>
+        <article class="produto">
+          <img src="produto-2.jpg" alt="Produto Toque de Aroma">
+          <h3>Um presente especial</h3>
+          <p>Um carinho perfumado para você ou para alguém querido.</p>
+        </article>
+        <article class="produto">
+          <img src="produto-3.jpg" alt="Produto Toque de Aroma">
+          <h3>Seu novo favorito</h3>
+          <p>Descubra aromas que combinam com você.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato" class="contato">
+      <h2>Peça o seu</h2>
+      <p>Fale com a gente pelo Instagram ou WhatsApp.</p>
+      <!-- Troque os links abaixo pelos seus contatos -->
+      <a class="botao" href="https://instagram.com/SEU_USUARIO" target="_blank">
+        Ver Instagram
+      </a>
+      <a class="botao" href="https://wa.me/55SEUNUMERO" target="_blank">
+        Chamar no WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Toque de Aroma</p>
+  </footer>
+</body>
+</html>
