@@ -48,7 +48,7 @@
       align-items: center;
       background:
         linear-gradient(90deg, #1d2b22df 0%, #1d2b2299 52%, #1d2b2220 100%),
-        url("fotos-instagram.png") left center / 300% auto;
+        url("fotos/cafe.png") center 48% / cover;
       border-radius: 26px;
       color: white;
       display: flex;
@@ -135,13 +135,10 @@
     .card:hover { box-shadow: 0 15px 32px #493b2820; transform: translateY(-5px); }
     .photo {
       aspect-ratio: 1 / 1.08;
-      background-image: url("fotos-instagram.png");
-      background-repeat: no-repeat;
-      background-size: 300% auto;
+      display: block;
+      object-fit: cover;
+      width: 100%;
     }
-    .photo-coffee { background-position: 0% center; }
-    .photo-cake { background-position: 50% center; }
-    .photo-cozy { background-position: 100% center; }
     .card-copy { padding: 18px 19px 22px; }
     .card h3 { color: var(--green); font-size: 1.35rem; margin: 0 0 8px; }
     .card p { color: #67665e; line-height: 1.6; margin: 0 0 14px; }
@@ -229,7 +226,7 @@
       </div>
       <div class="cards">
         <article class="card">
-          <div class="photo photo-coffee" role="img" aria-label="Xícara de café sendo servida"></div>
+          <img class="photo" src="fotos/cafe.png" alt="Xícara de café sendo servida">
           <div class="card-copy">
             <h3>Café sem pressa</h3>
             <p>Uma pausa quentinha para acompanhar uma boa conversa ou um momento só seu.</p>
@@ -237,7 +234,7 @@
           </div>
         </article>
         <article class="card">
-          <div class="photo photo-cake" role="img" aria-label="Fatia de bolo servido em um prato"></div>
+          <img class="photo" src="fotos/bolo.png" alt="Fatia de bolo servida em um prato">
           <div class="card-copy">
             <h3>Um docinho, por favor</h3>
             <p>Porque café com bolo deixa qualquer tarde um pouquinho melhor.</p>
@@ -245,10 +242,10 @@
           </div>
         </article>
         <article class="card">
-          <div class="photo photo-cozy" role="img" aria-label="Cantinho aconchegante da cafeteria"></div>
+          <img class="photo" src="fotos/livro.png" alt="Arte da cafeteria sobre aproveitar um bom livro">
           <div class="card-copy">
-            <h3>Seu cantinho favorito</h3>
-            <p>Traga um livro, escolha seu lugar e aproveite o clima acolhedor.</p>
+            <h3>Um bom livro</h3>
+            <p>Escolha seu cantinho, abra o livro e deixe o tempo passar.</p>
             <button class="text-link" onclick="contact()">Venha conhecer →</button>
           </div>
         </article>
